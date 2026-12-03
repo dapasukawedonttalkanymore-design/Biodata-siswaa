@@ -73,6 +73,26 @@ dialog::backdrop{background:#10172699;backdrop-filter:blur(4px)}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0 0}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar .search{grid-column:1/-1}.clear{padding:12px}}
 @media(max-width:560px){.shell{padding:15px 13px 40px}.hero{padding:24px 20px;border-radius:20px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.cards{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.subbar{align-items:flex-start;flex-direction:column}.cards.list .student{grid-template-columns:85px 1fr}.cards.list .cover{min-height:160px}.cards.list .avatar{left:-70px;width:58px;height:58px;border-radius:17px;font-size:18px}.cards.list .studentbody{padding:13px}.studentname{font-size:16px}}
+
+/* Perbaikan foto profil siswa */
+.modalphoto {
+  width: 90px !important;
+  height: 90px !important;
+  min-width: 90px;
+  max-width: 90px;
+  overflow: hidden !important;
+  flex-shrink: 0;
+  border-radius: 22px;
+  margin: 10px 0 15px;
+}
+
+.modalphoto img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+                                                                                                                                                                                 }
 </style>
 </head>
 <body>
