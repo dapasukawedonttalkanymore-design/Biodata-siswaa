@@ -198,14 +198,18 @@
         .select("nis, nama, kelas, jenis_kelamin, tanggal_lahir, alamat, foto_url")
         .order("nama");
 
-      if (error) {
-        console.error(error);
-        tampilkanPesan(
-          "Data tidak bisa dimuat. Periksa URL, anon key, nama tabel, dan policy RLS di Supabase.",
-          true
-        );
-        return;
-      }
+      
+if (error) {
+  console.error("ERROR SUPABASE:", error);
+
+  tampilkanPesan(
+    "ERROR: " + error.message,
+    true
+  );
+
+  return;
+}
+      
 
       semuaSiswa = data || [];
       isiPilihanKelas();
