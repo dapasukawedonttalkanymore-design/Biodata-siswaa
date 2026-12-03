@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Space — Direktori Siswa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--ink:#17223b;--muted:#75809a;--line:#e5e9f2;--accent:#5146e5;--accent2:#16a6a1;--soft:#eeedff;--shadow:0 14px 35px rgba(28,39,76,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;transition:.2s}
+body.dark{--bg:#101726;--surface:#192438;--ink:#edf2ff;--muted:#a2aec5;--line:#2a3851;--accent:#a49cff;--accent2:#5bd1c6;--soft:#29294d;--shadow:0 14px 35px rgba(0,0,0,.2)}
+button,input,select{font:inherit}.shell{max-width:1180px;margin:auto;padding:24px 20px 55px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px;font:800 17px Manrope,sans-serif;letter-spacing:-.4px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#8d83ff);display:grid;place-items:center;color:white;font-weight:800}
+.actions{display:flex;gap:9px}.iconbtn,.viewbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 13px;cursor:pointer}
+.hero{background:linear-gradient(120deg,#28245f,#5146e5 62%,#7c72f4);color:white;border-radius:25px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff30;border-radius:50%;right:-50px;top:-100px;box-shadow:0 0 0 28px #ffffff0d,0 0 0 58px #ffffff0a}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;opacity:.75}.hero h1{font:800 clamp(28px,5vw,43px) Manrope,sans-serif;letter-spacing:-1.5px;margin:8px 0}.hero p{margin:0;opacity:.8;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px 17px;box-shadow:var(--shadow)}
+.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font:800 25px Manrope,sans-serif;margin-top:3px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:18px;box-shadow:var(--shadow)}
+.toolbar{display:grid;grid-template-columns:minmax(180px,1.7fr) repeat(3,minmax(125px,1fr)) auto;gap:10px}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px 13px;outline:none}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.clear{border:0;border-radius:12px;background:var(--soft);color:var(--accent);font-weight:700;padding:0 15px;cursor:pointer}
+.subbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 2px 13px;color:var(--muted);font-size:13px}
+.views{display:flex;gap:7px}.viewbtn.active{background:var(--accent);color:white;border-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.cards.list{grid-template-columns:1fr}
+.student{background:var(--surface);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.student:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(28,39,76,.13)}
+.cover{height:82px;background:linear-gradient(120deg,hsl(var(--hue) 68% 46%),hsl(calc(var(--hue) + 35) 72% 62%));position:relative}
+.cover:after{content:"";position:absolute;width:115px;height:115px;border:1px solid #ffffff45;border-radius:50%;right:15px;top:-58px;box-shadow:0 0 0 18px #ffffff10}
+.studentbody{padding:0 17px 17px;position:relative}
+.avatar{width:76px;height:76px;border-radius:22px;border:5px solid var(--surface);margin-top:-39px;position:relative;background:var(--soft);display:grid;place-items:center;overflow:hidden;color:var(--accent);font:800 23px Manrope,sans-serif}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.studenthead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:8px}
+.studentname{font:800 17px Manrope,sans-serif;margin:0;overflow-wrap:anywhere}
+.nis{font-size:12px;color:var(--muted);margin-top:3px}
+.tag{font-size:11px;font-weight:700;padding:6px 9px;border-radius:99px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.meta div{background:var(--bg);border-radius:11px;padding:9px 10px;min-width:0}
+.meta small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+.meta b{font-size:12px;display:block;margin-top:3px;overflow-wrap:anywhere}
+.more{margin-top:12px;width:100%;border:1px solid var(--line);border-radius:11px;padding:9px;background:transparent;color:var(--accent);font-weight:700;cursor:pointer}
+.cards.list .student{display:grid;grid-template-columns:115px 1fr}
+.cards.list .cover{height:100%;min-height:145px}
+.cards.list .cover:after{display:none}.cards.list .studentbody{padding:15px}
+.cards.list .avatar{position:absolute;left:-95px;top:18px;margin:0}
+.cards.list .studenthead{margin-left:0;padding-left:0}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:18px}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);width:min(440px,calc(100% - 28px));padding:0;box-shadow:0 25px 80px #0005}
+dialog::backdrop{background:#10172699;backdrop-filter:blur(4px)}
+.modalhead{padding:22px 22px 10px;display:flex;justify-content:space-between;align-items:center}.modalhead h2{font:800 20px Manrope;margin:0}
+.modalcontent{padding:8px 22px 22px}.modalphoto{width:90px;height:90px;border-radius:24px;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--accent);font:800 25px Manrope;margin:5px 0 15px}
+.detailrow{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;font-size:13px}.detailrow span{color:var(--muted)}.detailrow b{text-align:right;overflow-wrap:anywhere}
+.closemodal{border:0;background:var(--soft);color:var(--accent);border-radius:10px;padding:8px 12px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0 0}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar .search{grid-column:1/-1}.clear{padding:12px}}
+@media(max-width:560px){.shell{padding:15px 13px 40px}.hero{padding:24px 20px;border-radius:20px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.cards{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.subbar{align-items:flex-start;flex-direction:column}.cards.list .student{grid-template-columns:85px 1fr}.cards.list .cover{min-height:160px}.cards.list .avatar{left:-70px;width:58px;height:58px;border-radius:17px;font-size:18px}.cards.list .studentbody{padding:13px}.studentname{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="topbar">
+    <div class="brand"><div class="logo">SS</div><span>STUDENT SPACE</span></div>
+    <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Ganti tema">☾ Tema</button></div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">Direktori sekolah • Tahun ajaran 2026/2027</div>
+    <h1>Kenali teman<br>sekelasmu.</h1>
+    <p>Semua informasi siswa dalam satu ruang yang rapi, praktis, dan mudah dicari.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><small>Total siswa</small><strong id="totalStat">—</strong></div>
+    <div class="stat"><small>Jumlah kelas</small><strong id="kelasStat">—</strong></div>
+    <div class="stat"><small>Hasil pencarian</small><strong id="hasilStat">—</strong></div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <input class="field search" id="cari" type="search" placeholder="⌕  Cari nama atau NIS...">
+      <select class="field" id="filterKelas"><option value="">Semua kelas</option></select>
+      <select class="field" id="filterGender"><option value="">Semua gender</option><option value="laki-laki">Laki-laki</option><option value="perempuan">Perempuan</option></select>
+      <select class="field" id="urut"><option value="nama-asc">Nama: A–Z</option><option value="nama-desc">Nama: Z–A</option><option value="nis-asc">NIS: terkecil</option><option value="nis-desc">NIS: terbesar</option></select>
+      <button class="clear" id="reset">Reset</button>
+    </div>
+    <div class="subbar">
+      <span id="jumlah">Menghubungkan ke database...</span>
+      <div class="views">
+        <button class="viewbtn active" id="gridBtn">▦ Kartu</button>
+        <button class="viewbtn" id="listBtn">☷ Daftar</button>
+      </div>
+    </div>
+    <main id="daftar" class="cards"></main>
+  </section>
+  <footer>Student Space · Direktori Biodata Siswa</footer>
+</div>
+
+<dialog id="detailDialog">
+  <div class="modalhead"><h2>Profil siswa</h2><button class="closemodal" id="closeModal">Tutup ✕</button></div>
+  <div class="modalcontent" id="detailContent"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // GANTI dengan URL dan publishable key project Supabase milikmu.
+  const SUPABASE_URL = "ISI_PROJECT_URL_DI_SINI";
+  const SUPABASE_ANON_KEY = "ISI_PUBLISHABLE_KEY_DI_SINI";
+
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const $ = (id) => document.getElementById(id);
+  let semuaSiswa = [];
+  let modeTampilan = "grid";
+
+  function buat(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function inisial(nama) {
+    return (nama || "?").trim().split(/\s+/).slice(0,2).map(x => x[0]?.toUpperCase() || "").join("");
+  }
+  function hue(kelas) {
+    let n = 0; for (const c of (kelas || "")) n += c.charCodeAt(0);
+    return (n * 37) % 360;
+  }
+  function tambahDetail(parent, label, value) {
+    if (!value) return;
+    const row = buat("div","detailrow");
+    row.append(buat("span","",label),buat("b","",value));
+    parent.append(row);
+  }
+  function fotoNode(s, className) {
+    const wrap = buat("div",className,inisial(s.nama));
+    if (s.foto_url) {
+      const img = document.createElement("img");
+      img.src = s.foto_url;
+      img.alt = "Foto " + (s.nama || "siswa");
+      img.loading = "lazy";
+      img.onerror = () => { img.remove(); wrap.textContent = inisial(s.nama); };
+      wrap.replaceChildren(img);
+    }
+    return wrap;
+  }
+  function bukaDetail(s) {
+    const content = $("detailContent");
+    content.replaceChildren();
+    content.append(fotoNode(s,"modalphoto"),buat("h3","",s.nama || "Tanpa nama"));
+    tambahDetail(content,"NIS",s.nis);
+    tambahDetail(content,"Kelas",s.kelas);
+    tambahDetail(content,"Jenis kelamin",s.jenis_kelamin);
+    tambahDetail(content,"Tanggal lahir",s.tanggal_lahir ? new Date(s.tanggal_lahir+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}) : "");
+    tambahDetail(content,"Alamat",s.alamat);
+    $("detailDialog").showModal();
+  }
+  function kartu(s) {
+    const card = buat("article","student");
+    card.style.setProperty("--hue",hue(s.kelas));
+    card.append(buat("div","cover"));
+    const body = buat("div","studentbody");
+    body.append(fotoNode(s,"avatar"));
+    const head = buat("div","studenthead");
+    const left = buat("div","");
+    left.append(buat("h2","studentname",s.nama || "Tanpa nama"),buat("div","nis","NIS " + (s.nis || "-")));
+    head.append(left,buat("span","tag",s.kelas || "Belum ada kelas"));
+    body.append(head);
+    const meta = buat("div","meta");
+    const m1=buat("div","");m1.append(buat("small","","Jenis kelamin"),buat("b","",s.jenis_kelamin || "Belum diisi"));
+    const m2=buat("div","");m2.append(buat("small","","Tanggal lahir"),buat("b","",s.tanggal_lahir || "Belum diisi"));
+    meta.append(m1,m2);body.append(meta);
+    const more = buat("button","more","Lihat biodata lengkap →");
+    more.type="button";more.addEventListener("click",()=>bukaDetail(s));
+    body.append(more);card.append(body);return card;
+  }
+  function isiKelas() {
+    const selected=$("filterKelas").value;
+    $("filterKelas").replaceChildren(new Option("Semua kelas",""));
+    [...new Set(semuaSiswa.map(s=>s.kelas).filter(Boolean))].sort().forEach(k=>$("filterKelas").add(new Option(k,k)));
+    $("filterKelas").value=selected;
+  }
+  function render() {
+    const q=$("cari").value.trim().toLowerCase();
+    const kelas=$("filterKelas").value;
+    const gender=$("filterGender").value;
+    const urut=$("urut").value;
+    let hasil=semuaSiswa.filter(s=>
+      (!kelas || s.kelas===kelas) &&
+      (!gender || (s.jenis_kelamin||"").toLowerCase()===gender) &&
+      (!q || (s.nama||"").toLowerCase().includes(q) || String(s.nis||"").toLowerCase().includes(q))
+    );
+    hasil.sort((a,b)=>{
+      if(urut==="nama-desc") return (b.nama||"").localeCompare(a.nama||"");
+      if(urut==="nis-asc") return String(a.nis||"").localeCompare(String(b.nis||""),undefined,{numeric:true});
+      if(urut==="nis-desc") return String(b.nis||"").localeCompare(String(a.nis||""),undefined,{numeric:true});
+      return (a.nama||"").localeCompare(b.nama||"");
+    });
+    $("daftar").className="cards"+(modeTampilan==="list"?" list":"");
+    $("daftar").replaceChildren();
+    $("jumlah").textContent=hasil.length+" siswa ditemukan dari "+semuaSiswa.length+" siswa";
+    $("hasilStat").textContent=hasil.length;
+    if(!hasil.length){$("daftar").append(buat("div","empty",semuaSiswa.length?"Tidak ada siswa yang cocok. Coba ubah filter pencarian.":"Belum ada data siswa di tabel Supabase."));return;}
+    hasil.forEach(s=>$("daftar").append(kartu(s)));
+  }
+  async function muatData(){
+    $("jumlah").textContent="Sedang memuat data...";
+    const {data,error}=await db.from("siswa").select("nis,nama,kelas,jenis_kelamin,tanggal_lahir,alamat,foto_url");
+    if(error){
+      console.error("Supabase:",error);
+      $("daftar").replaceChildren(buat("div","empty","Gagal memuat data: "+error.message));
+      $("jumlah").textContent="Periksa koneksi Supabase dan policy akses.";
+      return;
+    }
+    semuaSiswa=data||[];
+    $("totalStat").textContent=semuaSiswa.length;
+    $("kelasStat").textContent=new Set(semuaSiswa.map(s=>s.kelas).filter(Boolean)).size;
+    isiKelas();render();
+  }
+  ["cari","filterKelas","filterGender","urut"].forEach(id=>$(id).addEventListener(id==="cari"?"input":"change",render));
+  $("reset").addEventListener("click",()=>{$("cari").value="";$("filterKelas").value="";$("filterGender").value="";$("urut").value="nama-asc";render();});
+  $("gridBtn").addEventListener("click",()=>{modeTampilan="grid";$("gridBtn").classList.add("active");$("listBtn").classList.remove("active");render();});
+  $("listBtn").addEventListener("click",()=>{modeTampilan="list";$("listBtn").classList.add("active");$("gridBtn").classList.remove("active");render();});
+  $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀ Tema":"☾ Tema";});
+  $("closeModal").addEventListener("click",()=>$("detailDialog").close());
+  $("detailDialog").addEventListener("click",e=>{if(e.target===$("detailDialog"))$("detailDialog").close();});
+  muatData();
+</script>
+</body>
+</html>
